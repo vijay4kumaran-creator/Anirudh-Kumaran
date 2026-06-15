@@ -1,0 +1,35 @@
+import numpy as np
+import pandas as pd 
+
+# 1. Historical Dataset
+data = {
+'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+'Units': [210, 195, 240, 280, 310, 290]
+} 
+df = pd.DataFrame(data)
+
+# 2. Extract historical array and predict next 3 months
+historical_units = df['Units'].values
+predicted_units = np.mean(historical_units[-3:]) 
+
+# 3. Create dataframe for upcoming months
+future_months = ['Jul', 'Aug', 'Sep'] 
+future_data = pd.DataFrame({ 
+'Month': future_months, 
+'Units': [predicted_units] * 3
+})
+
+print("--- Predicted Units for Next 3 Months ---")
+print(future_data) 
+
+# 4. Constants
+RATE = 7.0
+FIXED_CHARGE = 100.0 
+EMISSION_FACTOR = 0.82 
+
+# 5. Direct Vector Calculations
+future_data['Predicted_Bill (₹)'] = (future_data['Units'] * RATE) + FIXED_CHARGE
+future_data['Carbon_Footprint(kg CO2)'] = future_data['Units'] * EMISSION_FACTOR
+
+print("\n--- Next 3 Months: Estimated Bills & Carbon Impact ---")
+print(future_data)
